@@ -7,7 +7,7 @@ let b2Button;
 let c1Button;
 let c2Button;
 let screen = 0;
-let backgroundMusic;
+
 
 /* PRELOAD LOADS FILES */
 function preload(){
@@ -20,8 +20,6 @@ function preload(){
   sevgroundImg = loadImage('assets/cave7.jpg');
   eigroundImg = loadImage('assets/cave8.jpg');
   
-  // Load background music (add your music file to the assets folder)
-  backgroundMusic = loadSound('assets/background-music.mp3');
 }
 
 /* SETUP RUNS ONCE */
