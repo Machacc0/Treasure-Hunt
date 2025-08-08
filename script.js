@@ -94,16 +94,6 @@ function draw() {
       showScreen4();
       screen = 4;
     }
-  } else if (screen == 5) {
-    if (d1Button.mouse.presses()) {
-      print('Display screen 6 - Left lever ending');
-      showScreen6();
-      screen = 6;
-    } else if (d2Button.mouse.presses()) {
-      print('Display screen 7 - Right lever ending');
-      showScreen7();
-      screen = 7;
-    }
   }
     print(screen);
 
@@ -228,28 +218,4 @@ function showScreen5() {
   d2Button.collider = "k";
   d2Button.color = "#3978b2ff";
   d2Button.text = "Right \nLever";
-}
-
-function showScreen6() {
-  image(backgroundImg, 0, 0, width, height);
-  fill('green');
-  textSize(20);
-  text('You pulled the left lever! The archway glows brighter, \nand the path ahead opens to reveal a chamber filled with \ngolden treasure and ancient artifacts. You and your comrades \nhave found the legendary treasure! \n GOOD ENDING - TREASURE FOUND!',
-       width/2,
-       height/2 - 50);
-  // Move extra buttons off screen
-  d1Button.pos = { x: -25, y: -25 };
-  d2Button.pos = { x: -350, y: -350 };
-}
-
-function showScreen7() {
-  image(backgroundImg, 0, 0, width, height);
-  fill('red');
-  textSize(20);
-  text('You pulled the right lever! The ground begins to rumble \nviolently. The ceiling starts collapsing, and deadly spikes \nshoot out from the walls. You and your comrades are \ntrapped with no escape! \n BAD ENDING - TRAPPED FOREVER!',
-       width/2,
-       height/2 - 50);
-  // Move extra buttons off screen
-  d1Button.pos = { x: -25, y: -25 };
-  d2Button.pos = { x: -350, y: -350 };
 }
