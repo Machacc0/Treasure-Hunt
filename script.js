@@ -4,6 +4,8 @@ let a1Button;
 let a2Button;
 let b1Button;
 let b2Button;
+let c1Button;
+let c2Button;
 let screen = 0;
 
 /* PRELOAD LOADS FILES */
@@ -15,6 +17,7 @@ function preload(){
   fifgroundImg = loadImage('assets/cave5.jpg');
   sixgroundImg = loadImage('assets/cave6.jpg');
   sevgroundImg = loadImage('assets/cave7.jpg');
+  eigroundImg = loadImage('assets/cave8.jpg');
 }
 
 /* SETUP RUNS ONCE */
@@ -53,8 +56,7 @@ function setup() {
   b2Button = new Sprite(-150,-150);
   c1Button = new Sprite(-50, -50);
   c2Button = new Sprite(-250, -250);
-  d1Button = new Sprite();
-  d2Button = new Sprite();
+
 
 }
 
@@ -207,29 +209,25 @@ function showScreen4() {
 function showScreen6() {
   image(sevgroundImg, 0, 0, width, height);
   textSize(20);
-  fill('white');
-   text('As the left lever clicks, an altar rised from \nbelow the ground in front of them. On it, the Heart \nof Elira appears. What would you do? ',
+  fill('#fdd946ff');
+   text("As the left star lever clicks, an altar rised from \nbelow the ground in front of them. On it shown a \nhuge gem, the Heart of Elira appears. You have found the \ntreasure! You hold the Heart in the center of the crew. It \nglows brighter with every hand that touches it. The cave opens, \nthe ocean welcomes you back! \n[Hope wasn't found. It was built together.] \nGOOD ENDING ",
        width/2,
        height/2 - 70);
    // Move extra buttons off screen
    c1Button.pos = { x: -100, y: -100 };
    c2Button.pos = { x: -150, y: -150 };
-  
-  // Add d1 Button
-  d1Button.pos = { x: width / 2 - 100, y: height / 2 + 100 };
-  d1Button.w = 100;
-  d1Button.h = 50;
-  d1Button.collider = "k";
-  d1Button.color = "#3978b2ff";
-  d1Button.text = "Left \nLever";
 
-  // Add d2 Button
-  d2Button.pos = { x: width / 2 + 100, y: height / 2 + 100 };
-  d2Button.w = 100;
-  d2Button.h = 50;
-  d2Button.collider = "k";
-  d2Button.color = "#3978b2ff";
-  d2Button.text = "Right \nLever";
+}
+function showScreen7() {
+  image(eigroundImg, 0, 0, width, height);
+  textSize(20);
+  fill('red');
+   text("You have pulled the coin-marked lever, the crystals dim. \nGold pours from the ceiling of the rocks but melted \nlike was as it touches you. Your crew screams as the \nfloor gives away. \nBAD ENDING: Blinded by Greed",
+       width/2,
+       height/2 - 70);
+   // Move extra buttons off screen
+   c1Button.pos = { x: -100, y: -100 };
+   c2Button.pos = { x: -150, y: -150 };
 }
 
 function showScreen5() {
