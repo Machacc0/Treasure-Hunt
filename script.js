@@ -13,7 +13,8 @@ function preload(){
   thirgroundImg = loadImage('assets/cave3.jpg');
   fougroundImg = loadImage('assets/cave4.jpg');
   fifgroundImg = loadImage('assets/cave5.jpg');
-  sixgroundImg =loadImage('assets/cave6.jpg');
+  sixgroundImg = loadImage('assets/cave6.jpg');
+  sevgroundImg = loadImage('assets/cave7.jpg');
 }
 
 /* SETUP RUNS ONCE */
@@ -52,8 +53,9 @@ function setup() {
   b2Button = new Sprite(-150,-150);
   c1Button = new Sprite(-50, -50);
   c2Button = new Sprite(-250, -250);
-  d1Button = new Sprite(-25, -25);
-  d2Button = new Sprite(-350, -350);
+  d1Button = new Sprite();
+  d2Button = new Sprite();
+
 }
 
 /* DRAW LOOP REPEATS */
@@ -94,7 +96,16 @@ function draw() {
       showScreen4();
       screen = 4;
     }
+  } else if (screen == 3) {
+    if (c1Button.mouse.presses()) {
+      showScreen6();
+      screen = 6;
+    }else if (c2Button.mouse.presses()) {
+      showScreen7();
+      screen = 7;
+    }
   }
+  
     print(screen);
 
 }
@@ -193,16 +204,17 @@ function showScreen4() {
    b2Button.pos = { x: -150, y: -150 };
 }
 
-function showScreen5() {
-  image(sixgroundImg, 0, 0, width, height);
+function showScreen6() {
+  image(sevgroundImg, 0, 0, width, height);
   textSize(20);
-  text("The walls pulse with energy. Crystals flicker as you step \ninside. The path leads to a shimmering archway guarded \nby two stone statues. A riddle glows between them, \n'One path leads to treasure while the other to leads to ruin.' Two \nlever sits beneath the riddle. \nWich lever would you pull?",
-        width/2,
-        height/2 - 100);
-  // Move extra buttons off screen
-  a1Button.pos = { x: -200, y: -200 };
-  a2Button.pos = { x: -50, y: -50 };
-
+  fill('white');
+   text('As the left lever clicks, an altar rised from \nbelow the ground in front of them. On it, the Heart \nof Elira appears. What would you do? ',
+       width/2,
+       height/2 - 70);
+   // Move extra buttons off screen
+   c1Button.pos = { x: -100, y: -100 };
+   c2Button.pos = { x: -150, y: -150 };
+  
   // Add d1 Button
   d1Button.pos = { x: width / 2 - 100, y: height / 2 + 100 };
   d1Button.w = 100;
@@ -218,4 +230,16 @@ function showScreen5() {
   d2Button.collider = "k";
   d2Button.color = "#3978b2ff";
   d2Button.text = "Right \nLever";
+}
+
+function showScreen5() {
+  image(sixgroundImg, 0, 0, width, height);
+  textSize(20);
+  text("As you step into the tunnel, there seems \nto be stones blocking your path ahead. You have no \nchioce but to trace back to the begining. \nTRY AGAIN.",
+        width/2,
+        height/2 - 70);
+  // Move extra buttons off screen
+  a1Button.pos = { x: -200, y: -200 };
+  a2Button.pos = { x: -50, y: -50 };
+  
 }
